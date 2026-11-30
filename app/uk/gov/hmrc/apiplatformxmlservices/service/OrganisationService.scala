@@ -48,7 +48,7 @@ class OrganisationService @Inject() (
     }
   }
 
-  def create(request: CreateOrganisationRequest)(implicit hc: HeaderCarrier): Future[CreateOrganisationResult] = {
+  def create(request: CreateOrganisationRequest)(using HeaderCarrier): Future[CreateOrganisationResult] = {
     vendorIdService.getNextVendorId().flatMap { (vendorId: VendorId) =>
       handleGetOrCreateUser(request.email, request.firstName, request.lastName).flatMap {
         case Right(user: UserResponse)            =>

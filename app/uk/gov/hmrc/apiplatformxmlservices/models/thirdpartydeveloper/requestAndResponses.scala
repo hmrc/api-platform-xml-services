@@ -17,7 +17,7 @@
 package uk.gov.hmrc.apiplatformxmlservices.models.thirdpartydeveloper
 
 import play.api.libs.json.*
-import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ApiCategory
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.{ApiCategory, ServiceName}
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.{LaxEmailAddress, UserId}
 
 import uk.gov.hmrc.apiplatformxmlservices.controllers.binders.RouteModels.SimpleServiceName
@@ -29,12 +29,12 @@ object GetOrCreateUserIdRequest {
 case class UserIdResponse(userId: UserId)
 
 object UserIdResponse {
-  implicit val format: OFormat[UserIdResponse] = Json.format[UserIdResponse]
+  given OFormat[UserIdResponse] = Json.format[UserIdResponse]
 }
 case class CoreUserDetail(userId: UserId, email: LaxEmailAddress)
 
 object CoreUserDetail {
-  implicit val format: OFormat[CoreUserDetail] = Json.format[CoreUserDetail]
+  given OFormat[CoreUserDetail] = Json.format[CoreUserDetail]
 }
 
 case class CreateUserRequest(email: LaxEmailAddress, firstName: String, lastName: String, emailPreferences: Map[ApiCategory, List[SimpleServiceName]])
@@ -45,17 +45,20 @@ object CreateUserRequest {
 
   implicit val formats: OFormat[CreateUserRequest] = Json.format[CreateUserRequest]
 }
-case class TaxRegimeInterests(regime: ApiCategory, services: Set[SimpleServiceName])
+case class TaxRegimeInterests(regime: ApiCategory, services: Set[ServiceName])
 
 object TaxRegimeInterests {
-  implicit val format: OFormat[TaxRegimeInterests]                = Json.format[TaxRegimeInterests]
+  import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ServiceName.given
+
+  given OFormat[TaxRegimeInterests] = Json.format[TaxRegimeInterests]
+
   def hasAllApis(taxRegimeInterests: TaxRegimeInterests): Boolean = taxRegimeInterests.services.isEmpty
 }
 
 case class EmailPreferences(interests: List[TaxRegimeInterests], topics: Set[EmailTopic])
 
 object EmailPreferences {
-  implicit val format: OFormat[EmailPreferences] = Json.format[EmailPreferences]
+  given OFormat[EmailPreferences] = Json.format[EmailPreferences]
 
   def noPreferences: EmailPreferences = EmailPreferences(List.empty, Set.empty)
 }
@@ -80,10 +83,10 @@ object EmailTopic {
   import play.api.libs.json.Format
   import uk.gov.hmrc.apiplatform.modules.common.domain.services.SimpleEnumJsonFormatting
 
-  implicit val format: Format[EmailTopic] = SimpleEnumJsonFormatting.createFormatFor[EmailTopic]("Email Topic", apply, _.toString)
+  given Format[EmailTopic] = SimpleEnumJsonFormatting.createFormatFor[EmailTopic]("Email Topic", apply, _.toString)
 }
 case class UserResponse(email: LaxEmailAddress, firstName: String, lastName: String, verified: Boolean = false, userId: UserId, emailPreferences: EmailPreferences)
 
 object UserResponse {
-  implicit val format: OFormat[UserResponse] = Json.format[UserResponse]
+  given OFormat[UserResponse] = Json.format[UserResponse]
 }

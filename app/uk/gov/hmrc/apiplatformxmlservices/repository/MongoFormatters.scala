@@ -17,17 +17,18 @@
 package uk.gov.hmrc.apiplatformxmlservices.repository
 
 import play.api.libs.json.{Format, Json, OFormat}
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ServiceName.given
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.UserId
 
 import uk.gov.hmrc.apiplatformxmlservices.controllers.binders.RouteModels.SimpleUserId
 import uk.gov.hmrc.apiplatformxmlservices.models.*
 
 object MongoFormatters {
-  given formatVendorId: Format[VendorId]                                                = Json.valueFormat[VendorId]
-  given formatOrganisationName: Format[OrganisationName]                                = Json.valueFormat[OrganisationName]
-  given formatOrganisationWithNameAndVendorId: OFormat[OrganisationWithNameAndVendorId] = Json.format[OrganisationWithNameAndVendorId]
-  given organisationIdFormats: Format[XmlOrganisationId]                                = Json.valueFormat[XmlOrganisationId]
-  given userIdFormats: Format[SimpleUserId]                                             = Json.valueFormat[SimpleUserId]
-  given collaboratorFormats: OFormat[Collaborator]                                      = Json.format[Collaborator]
-  given organisationFormats: OFormat[Organisation]                                      = Json.format[Organisation]
+  given Format[VendorId]                         = Json.valueFormat[VendorId]
+  given Format[OrganisationName]                 = Json.valueFormat[OrganisationName]
+  given OFormat[OrganisationWithNameAndVendorId] = Json.format[OrganisationWithNameAndVendorId]
+  given Format[XmlOrganisationId]                = Json.valueFormat[XmlOrganisationId]
+  given Format[SimpleUserId]                     = Json.valueFormat[SimpleUserId]
+  given OFormat[Collaborator]                    = Json.format[Collaborator]
+  given OFormat[Organisation]                    = Json.format[Organisation]
 }

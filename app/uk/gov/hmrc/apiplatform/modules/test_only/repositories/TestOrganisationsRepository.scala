@@ -37,9 +37,9 @@ import uk.gov.hmrc.apiplatformxmlservices.models.XmlOrganisationId
 object TestOrganisationsRepository {
   case class Data(id: XmlOrganisationId, createdOn: Instant = Instant.now)
 
-  given formatInstant: Format[Instant] = MongoJavatimeFormats.instantFormat
+  given Format[Instant] = MongoJavatimeFormats.instantFormat
 
-  given format: Format[Data] = Json.format[Data]
+  given Format[Data] = Json.format[Data]
 }
 
 @Singleton
@@ -47,7 +47,7 @@ class TestOrganisationsRepository @Inject() (mongo: MongoComponent, val metrics:
     extends PlayMongoRepository[TestOrganisationsRepository.Data](
       collectionName = "testOrganisations",
       mongoComponent = mongo,
-      domainFormat = TestOrganisationsRepository.format,
+      domainFormat = TestOrganisationsRepository.given_Format_Data,
       indexes = Seq(
         IndexModel(
           ascending("id"),
@@ -58,7 +58,7 @@ class TestOrganisationsRepository @Inject() (mongo: MongoComponent, val metrics:
         )
       ),
       replaceIndexes = true,
-      extraCodecs = Seq(Codecs.playFormatCodec(XmlOrganisationId.format))
+      extraCodecs = Seq(Codecs.playFormatCodec(XmlOrganisationId.given_Format_XmlOrganisationId))
     ) {
 
   def record(id: XmlOrganisationId): Future[Boolean] = {

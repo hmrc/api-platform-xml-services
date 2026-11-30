@@ -26,13 +26,14 @@ import org.mongodb.scala.model.Indexes.*
 import org.mongodb.scala.model.Updates.{addToSet, pull, set, setOnInsert}
 
 import play.api.libs.json.{Json, OFormat}
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ServiceName.given
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.UserId
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.{Codecs, PlayMongoRepository}
 
 import uk.gov.hmrc.apiplatformxmlservices.models.*
 import uk.gov.hmrc.apiplatformxmlservices.models.OrganisationSortBy.*
-import uk.gov.hmrc.apiplatformxmlservices.repository.MongoFormatters.organisationFormats
+import uk.gov.hmrc.apiplatformxmlservices.repository.MongoFormatters
 import uk.gov.hmrc.apiplatformxmlservices.repository.OrganisationRepository.MaxVendorId
 import uk.gov.hmrc.apiplatformxmlservices.util.ApplicationLogger
 
@@ -47,7 +48,7 @@ class OrganisationRepository @Inject() (mongo: MongoComponent)(implicit ec: Exec
     extends PlayMongoRepository[Organisation](
       collectionName = "organisations",
       mongoComponent = mongo,
-      domainFormat = organisationFormats,
+      domainFormat = MongoFormatters.given_OFormat_Organisation,
       indexes = Seq(
         IndexModel(ascending("organisationId"), IndexOptions().name("organisationId_index").background(true).unique(true)),
         IndexModel(ascending("vendorId"), IndexOptions().name("vendorId_index").background(true).unique(true)),
@@ -56,8 +57,8 @@ class OrganisationRepository @Inject() (mongo: MongoComponent)(implicit ec: Exec
       ),
       replaceIndexes = true,
       extraCodecs = Seq(
-        Codecs.playFormatCodec(XmlOrganisationId.format),
-        Codecs.playFormatCodec(VendorId.format),
+        Codecs.playFormatCodec(XmlOrganisationId.given_Format_XmlOrganisationId),
+        Codecs.playFormatCodec(VendorId.given_Format_VendorId),
         Codecs.playFormatCodec(UserId.given_Format_UserId),
         Codecs.playFormatCodec(OrganisationRepository.fmt)
       )
