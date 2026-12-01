@@ -18,6 +18,7 @@ package uk.gov.hmrc.apiplatformxmlservices.models
 
 import play.api.libs.json.{Json, OFormat}
 import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ServiceName
+import uk.gov.hmrc.apiplatform.modules.apis.domain.models.ServiceName.given
 
 case class Organisation(
     organisationId: XmlOrganisationId,
@@ -28,5 +29,5 @@ case class Organisation(
   )
 
 object Organisation {
-  implicit val formatOrganisation: OFormat[Organisation] = Json.format[Organisation]
+  given OFormat[Organisation] = Json.format[Organisation]
 }
