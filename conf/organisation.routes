@@ -1,7 +1,7 @@
 # organisation routes
 
 GET        /:organisationId                     uk.gov.hmrc.apiplatformxmlservices.controllers.organisation.OrganisationController.findByOrgId(organisationId: XmlOrganisationId)
-GET        /                                    uk.gov.hmrc.apiplatformxmlservices.controllers.organisation.OrganisationController.findByParams(vendorId: Option[VendorId], organisationName: Option[OrganisationName], userId: Option[UserId], sortBy: Option[OrganisationSortBy])
+GET        /                                    uk.gov.hmrc.apiplatformxmlservices.controllers.organisation.OrganisationController.findByParams(vendorId: Option[VendorId], organisationName: Option[OrganisationName], userId: Option[SimpleUserId], sortBy: Option[OrganisationSortBy])
 
 POST       /                                    uk.gov.hmrc.apiplatformxmlservices.controllers.organisation.OrganisationController.create()
 PUT        /                                    uk.gov.hmrc.apiplatformxmlservices.controllers.organisation.OrganisationController.update()
