@@ -97,50 +97,6 @@ package object binders {
 
     }
 
-  // private def userIdFromString(text: String): Either[String, UserId] = {
-  //   Try(UUID.fromString(text))
-  //     .toOption
-  //     .toRight(s"Cannot accept $text as UserId")
-  //     .map(UserId(_))
-  // }
-
-  // implicit def userIdQueryStringBindable(implicit textBinder: QueryStringBindable[String]): QueryStringBindable[UserId] =
-  //   new QueryStringBindable[UserId] {
-
-  //     override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, UserId]] = {
-  //       textBinder.bind(key, params).map {
-  //         case Right(userId) => userIdFromString(userId)
-  //         case _             => Left("Unable to bind userId")
-  //       }
-  //     }
-
-  //     // this is needed to compile but is not used
-  //     // $COVERAGE-OFF$
-  //     override def unbind(key: String, userId: UserId): String = {
-  //       textBinder.unbind(key, userId.toString())
-  //     }
-  //     // $COVERAGE-ON$
-  //   }
-
-  // implicit def serviceNameQueryStringBindable(implicit textBinder: QueryStringBindable[String]): QueryStringBindable[ServiceName] =
-  //   new QueryStringBindable[ServiceName] {
-
-  //     override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, ServiceName]] = {
-
-  //       textBinder.bind(key, params).map {
-  //         case Right(serviceName) => Right(ServiceName(serviceName))
-  //         case _                  => Left("Unable to bind serviceName")
-  //       }
-  //     }
-
-  //     // this is needed to compile but is not used
-  //     // $COVERAGE-OFF$
-  //     override def unbind(key: String, serviceName: ServiceName): String = {
-  //       textBinder.unbind(key, serviceName)
-  //     }
-  //     // $COVERAGE-ON$
-  //   }
-
   private def sortByFromString(text: String): Either[String, OrganisationSortBy] = {
     Try(OrganisationSortBy.unsafeApply(text))
       .toOption
